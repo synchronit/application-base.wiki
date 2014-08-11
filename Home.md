@@ -2,7 +2,7 @@
 
 Here you can see:
 
-[New Paradigm]([NewParadigm])  
+[A New SW Development Paradigm]([NewParadigm])  
 [Examples]([Examples])  
 [Implementation Details]([ImplementationDetails])  
 [CREATE FORM  Single Page Syntax]([CREATEFORMSinglePageSyntax])  
