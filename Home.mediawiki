@@ -1,0 +1,9 @@
+<h2>Welcome to the Application Base Wiki</h2>
+
+Here you can see:
+
+[[New Paradigm | A New Software Development Paradigm]]  
+
+[[Examples]]
+
+[[Project Status|]]
