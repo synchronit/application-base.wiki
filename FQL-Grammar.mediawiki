@@ -6,7 +6,7 @@
         QUESTION_MARK |
         SHOW FORMS      
 
-/* --------------------------- Create Form ----------------------- */
+/* ---------------------- Create Form ---------------------- */
     createForm ::=
         CREATE FORM STRING ( dataSpecCollection )                   |
         CREATE FORM STRING USING STRING ( dataSpecCollection )   
@@ -65,7 +65,7 @@
         UNIQUE           |
         TOTALLY UNIQUE  
 
-/* --------------------------- Create New ------------------------ */
+/* ---------------------- Create New ---------------------- */
     createNew ::=
         CREATE STRING createNewValues      | 
         CREATE NEW STRING createNewValues 
