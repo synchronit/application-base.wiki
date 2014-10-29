@@ -111,16 +111,16 @@
         createNewKeyValueEntry COMMA createNewKeyValueMap 
         
     createNewKeyValueEntry ::=
-        STRING EQUAL createNewValueTerminal                         
+        STRING EQUAL createNewValueTerminal
         |
-        createNewKeyValueEntryPath FQL_ID EQUAL createNewFqlIdValue 
+        createNewKeyValueEntryPath FQL_ID EQUAL createNewFqlIdValue
         |
-        createNewKeyValueEntryPath FQL_VERSION EQUAL INT               
+        createNewKeyValueEntryPath FQL_VERSION EQUAL INT
         
     createNewKeyValueEntryPath ::=
         STRING DOT                             
         |
-        STRING DOT createNewKeyValueEntryPath 
+        STRING DOT createNewKeyValueEntryPath
 
     createNewValueTerminal ::= 
         /* empty */    
