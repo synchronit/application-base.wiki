@@ -8,19 +8,15 @@
 #* multi-level references
 #* with constraints unique (single data), nullable
 
-# Create New with key values
-#* with data (number, text, boolean, date, time, datetime, null)
-#* with single references
-#* with single references multi-level ('''in progress''')
+# Create New
+#* with key values
+#** with data (number, text, boolean, date, time, datetime, null)
+#** with single references
+#** with single references multi-level ('''in progress''')
 
-# Create New with key values
-#* with data (number, text, boolean, date, time, datetime, null)
-#* with single references
-#* with single references multi-level ('''in progress''')
-
-# Create New with values
-#* with data (number, text, boolean, date, time, datetime, null)
-#* with single references
+#* with values
+#** with data (number, text, boolean, date, time, datetime, null)
+#** with single references
 
 # Show Forms
 
