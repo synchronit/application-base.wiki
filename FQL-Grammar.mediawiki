@@ -10,19 +10,19 @@
 
 /* ---------------------- Create Form ---------------------- */
     createForm ::=
-        CREATE FORM STRING ( dataSpecCollection )                   
+        CREATE FORM STRING ( dataSpecCollection )
         |
-        CREATE FORM STRING USING STRING ( dataSpecCollection )   
+        CREATE FORM STRING USING STRING ( dataSpecCollection )
 
     dataSpecCollection ::=
-        dataSpec  
+        dataSpec
         |
         dataSpec COMMA dataSpecCollection 
            
     dataSpec ::=
         dataDefinition    
         |
-        dataReference    
+        dataReference
                                                         
     dataDefinition ::=
         STRING dataType dataDefinitionConstraint  
