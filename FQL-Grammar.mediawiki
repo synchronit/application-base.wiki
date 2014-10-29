@@ -1,0 +1,107 @@
+<pre>
+
+    fqlStatement ::= 
+        createForm    |
+        createNew     |
+        QUESTION_MARK |
+        SHOW FORMS      
+
+/* --------------------------- Create Form ----------------------- */
+    createForm ::=
+        CREATE FORM STRING ( dataSpecCollection )                   |
+        CREATE FORM STRING USING STRING ( dataSpecCollection )   
+
+    dataSpecCollection ::=
+        dataSpec  |
+        dataSpec COMMA dataSpecCollection 
+           
+    dataSpec ::=
+        dataDefinition    |
+        dataReference    
+														
+    dataDefinition ::=
+        STRING dataType dataDefinitionConstraint  |
+        STRING USING STRING dataType dataDefinitionConstraint 
+        
+    dataType ::=
+        TYPE_NUMBER      |
+        TYPE_BOOLEAN     |
+        TYPE_TEXT        |
+        TYPE_DATE        |
+        TYPE_TIME       
+
+    dataDefinitionConstraint ::=
+        /* empty */      |
+        NOT NULL         |
+        UNIQUE           |
+        NOT NULL UNIQUE 
+
+    dataReference ::=
+        STRING REFERENCES refCardinality refPath refConstraint  |
+        STRING REFERENCES refCardinality refPath refConstraint USING STRING 
+   
+    refCardinality ::=
+	    /* empty */         |
+	    INT                 |
+	    INT DOUBLEDOT INT   |
+	    INT DOUBLEDOT MANY     
+		
+	refPath ::=
+	    STRING              |
+	    STRING DOT dataPath   
+
+	dataPath ::=
+	    STAR                         |
+		STRING                   |
+		( dataLabelCollection )  |
+		STRING DOT dataPath       
+		 	
+    dataLabelCollection ::=
+        STRING  |
+        STRING COMMA dataLabelCollection 
+        
+    refConstraint ::=
+        /* empty */      |
+        UNIQUE           |
+        TOTALLY UNIQUE  
+
+/* --------------------------- Create New ------------------------ */
+    createNew ::=
+        CREATE STRING createNewValues      | 
+        CREATE NEW STRING createNewValues 
+        
+    createNewValues ::=
+        VALUES ( createNewValueList )  |
+        ( createNewKeyValueMap )    
+
+    createNewValueList ::= 
+        createNewValueTerminal  |
+        createNewValueTerminal COMMA createNewValueList 
+
+    createNewKeyValueMap ::=
+        createNewKeyValueEntry  |
+        createNewKeyValueEntry COMMA createNewKeyValueMap 
+        
+    createNewKeyValueEntry ::=
+        STRING EQUAL createNewValueTerminal                         |
+        createNewKeyValueEntryPath FQL_ID EQUAL createNewFqlIdValue |
+        createNewKeyValueEntryPath FQL_VERSION EQUAL INT               
+        
+    createNewKeyValueEntryPath ::=
+        STRING DOT                             |
+        STRING DOT createNewKeyValueEntryPath 
+
+    createNewValueTerminal ::= 
+        /* empty */    |
+        STRING_LITERAL |
+        INT            |
+        BOOLEAN        |
+        DATE           |
+        TIME           |
+        NULL 
+        
+    createNewFqlIdValue ::=
+        /* empty */  |
+        INT          |
+        NULL 
+</pre>
