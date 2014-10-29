@@ -51,10 +51,10 @@
 	    STRING DOT dataPath   
 
 	dataPath ::=
-	    STAR                         |
-		STRING                   |
-		( dataLabelCollection )  |
-		STRING DOT dataPath       
+	    STAR                     |
+            STRING                   |
+            ( dataLabelCollection )  |
+            STRING DOT dataPath       
 		 	
     dataLabelCollection ::=
         STRING  |
