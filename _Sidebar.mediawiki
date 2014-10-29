@@ -1,3 +1,3 @@
 * [http://tomcatdemo-jfql.rhcloud.com/appbase-webconsole Test Server]
 
-* [https://jenkins-jfql.rhcloud.com Jenkins]
+* [https://jenkins-jfql.rhcloud.com Jenkins CI]
