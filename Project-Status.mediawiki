@@ -1,0 +1,9 @@
+The project consists to build the Form Query Language (FQL) specification by implementing it at the same time. The ultimate goal is the specification itself, but we are certain we cannot do it without validating it with one or two possible implementations. As with every agile project, '''feedback''' is the key, when we are not sure what we want to build.
+
+The following are the current project workstreams:
+
+[[Specification]]
+
+[[Implementation]]
+
+[[Infraestructure]]
