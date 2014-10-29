@@ -1,0 +1,30 @@
+<h2>FQL Commands</h2>
+
+# Create Form
+#* with data (number, text, boolean, date, time, datetime)
+#* with single references
+#* with multiple references (no reference attributes)
+#* complete references (with star)
+#* multi-level references
+#* with constraints unique (single data), nullable
+
+# Create New with key values
+#* with data (number, text, boolean, date, time, datetime, null)
+#* with single references
+#* with single references multi-level ('''in progress''')
+
+# Create New with key values
+#* with data (number, text, boolean, date, time, datetime, null)
+#* with single references
+#* with single references multi-level ('''in progress''')
+
+# Create New with values
+#* with data (number, text, boolean, date, time, datetime, null)
+#* with single references
+
+# Show Forms
+
+# Help (?)
+
+<h2>Technical</h2>
+# Transactional -> all commands executed within a db transaction
