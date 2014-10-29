@@ -2,8 +2,6 @@
 
 Here you can see:
 
-[[New Paradigm | A New Software Development Paradigm]]  
-
-[[Examples]]
+[[New Paradigm | A New Software Development Paradigm]]
 
 [[Project Status|]]
