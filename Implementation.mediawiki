@@ -1,7 +1,7 @@
 <h2>FQL Commands</h2>
 
 # Create Form
-#* with data (number, text, boolean, date, time, datetime)
+#* with data (number, text, boolean, date, time)
 #* with single references
 #* with multiple references (no reference attributes)
 #* complete references (with star)
@@ -10,12 +10,12 @@
 
 # Create New
 #* with key values
-#** with data (number, text, boolean, date, time, datetime, null)
+#** with data (number, text, boolean, date, time, null)
 #** with single references
 #** with single references multi-level ('''in progress''')
 
 #* with values
-#** with data (number, text, boolean, date, time, datetime, null)
+#** with data (number, text, boolean, date, time, null)
 #** with single references
 
 # Show Forms
