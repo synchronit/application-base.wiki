@@ -6,7 +6,7 @@ Given the following FQL statements
 FQL:
 
 create form Projects (
-    Code unique,
+    Code Number unique,
     Name Text)
 
 create form Employees (
@@ -21,8 +21,15 @@ will create two tables in the database: one for Projects and one for Employees. 
 SQL:
 
 create Table Projects (
+   FQL_ID serial primary key,
+   Code int unique,
+   Name varchar(511)
 )
 
 create Table Employees (
+   FQL_ID serial primary key,
+   First_Name varchar(511),
+   Last_Name varchar(511),
+   Project int foreign key (Projects) references Projects(FQL_ID)
 )
 </pre>
