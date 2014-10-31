@@ -33,3 +33,8 @@ create Table Employees (
    Project int foreign key (Projects) references Projects(FQL_ID)
 )
 </pre>
+
+When the cardinality is omitted in a references definition, the default 0..1 is taken. In the example, it would be the same as:
+<pre>
+    Project references 0..1 Projects
+</pre>
