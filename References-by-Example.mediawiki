@@ -1,4 +1,4 @@
-<h3>Single References and Default Cardinality</h3>
+<h3>Simple References and Default Cardinality</h3>
 
 Given the following FQL statements
 
@@ -41,7 +41,7 @@ When the cardinality is omitted in a references definition, the default 0..1 is 
     Project references 0..1 Projects
 </pre>
 
-When the max cardinality is 1, the references is a '''Sigle Reference'''. In the example, an Employee can only be associated to one or zero Projects.
+When the max cardinality is 1, the references is a '''Simple Reference'''. In the example, an Employee can only be associated to one or zero Projects.
 
 <h3>Multiple References</h3>
 
@@ -112,7 +112,35 @@ create table Employees_Projects (
    foreign key (Projects) references Projects(FQL_ID)
 )
 
-alter table Employees_Projects add unique key Fk_Employees_Project (Fk_Employees, Fk_Projects);
+alter table Employees_Projects add unique key Fk_Employees_Project (Fk_Employees, Fk_Projects)
 </pre>
 
-Note: for the sake of simplicity, other control columns like FQL_VERSION where left out the examples.
+<h3>Multiple References Totally Unique</h3>
+# an Employee can be related to zero or N Projects
+# a Project is related with only one Employee
+
+<pre>
+FQL:
+
+create form Employees (
+    First_Name Text,
+    Last_Name Text,
+    Project references 0..many Projects totally unique
+)
+</pre>
+
+<pre>
+SQL:
+
+create table Employees_Projects (
+   FQL_ID serial primary key,
+   Fk_Employees int,
+   foreign key (Employees) references Employees(FQL_ID),
+   Fk_Projects int not null unique,
+   foreign key (Projects) references Projects(FQL_ID)
+)
+</pre>
+
+A unique constraint is added on the Projects foreign key. This resembles what it would actually be, a Simple Reference from Projects to Employees (as if declared on the Projects form).
+
+Note: for the sake of simplicity, other control columns like FQL_VERSION where left out of the examples.
