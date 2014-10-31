@@ -1,4 +1,4 @@
-<h3>Default Cardinality</h3>
+<h3>Simgle References and Default Cardinality</h3>
 
 Given the following FQL statements
 
@@ -7,12 +7,14 @@ FQL:
 
 create form Projects (
     Code Number unique,
-    Name Text)
+    Name Text
+)
 
 create form Employees (
     First_Name Text,
     Last_Name Text,
-    Project references Projects)
+    Project references Projects
+)
 </pre>
 
 will create two tables in the database: one for Projects and one for Employees. Employees will have a foreign key to Projects.
@@ -38,3 +40,45 @@ When the cardinality is omitted in a references definition, the default 0..1 is 
 <pre>
     Project references 0..1 Projects
 </pre>
+
+When the max cardinality is 1, the references is a '''Sigle Reference'''. In the example, an Employee can only be associated to one or zero Projects.
+
+<h3>Multiple References</h3>
+
+If we have:
+
+<pre>
+FQL:
+
+create form Employees (
+    First_Name Text,
+    Last_Name Text,
+    Project references 0..many Projects
+)
+</pre>
+
+When max cardinality is greater than 1, the reference is called '''Multiple Reference'''. In example, it means that:
+
+# an Employee can be related to zero or N Projects
+# an Employee can be related to 1 project more than once
+
+To fulfill these requirements, a relation table is created in the database, with foreign keys to Projects and Employees.
+
+<pre>
+create Table Employees (
+   FQL_ID serial primary key,
+   First_Name varchar(511),
+   Last_Name varchar(511),
+)
+
+create table Employees_Projects (
+   FQL_ID serial primary key,
+   Fk_Project int,
+   foreign key (Projects) references Projects(FQL_ID),
+   Fk_Project int,
+   foreign key (Projects) references Employees(FQL_ID)
+)
+
+</pre>
+
+Note: for the sake of simplicity, other control columns like FQL_VERSION where left out the examples.
