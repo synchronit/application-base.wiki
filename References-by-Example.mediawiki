@@ -1,1 +1,28 @@
-Default references
+<h3>Default Cardinality</h3>
+
+Given the following FQL statements
+
+<pre>
+FQL:
+
+create form Projects (
+    Code unique,
+    Name Text)
+
+create form Employees (
+    First_Name Text,
+    Last_Name Text,
+    Project references Projects)
+</pre>
+
+will create two tables in the database: one for Projects and one for Employees. Employees will have a foreign key to Projects.
+
+<pre>
+SQL:
+
+create Table Projects (
+)
+
+create Table Employees (
+)
+</pre>
