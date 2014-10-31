@@ -1,4 +1,4 @@
-<h3>Simgle References and Default Cardinality</h3>
+<h3>Single References and Default Cardinality</h3>
 
 Given the following FQL statements
 
@@ -65,6 +65,8 @@ When max cardinality is greater than 1, the reference is called '''Multiple Refe
 To fulfill these requirements, a relation table is created in the database, with foreign keys to Projects and Employees.
 
 <pre>
+SQL:
+
 create Table Employees (
    FQL_ID serial primary key,
    First_Name varchar(511),
@@ -73,12 +75,44 @@ create Table Employees (
 
 create table Employees_Projects (
    FQL_ID serial primary key,
-   Fk_Project int,
-   foreign key (Projects) references Projects(FQL_ID),
-   Fk_Project int,
-   foreign key (Projects) references Employees(FQL_ID)
+   Fk_Employees int,
+   foreign key (Employees) references Employees(FQL_ID),
+   Fk_Projects int,
+   foreign key (Projects) references Projects(FQL_ID)
 )
 
+</pre>
+
+<h3>Multiple References Unique</h3>
+Adding the unique constraint to our example would imply:
+
+<pre>
+FQL:
+
+create form Employees (
+    First_Name Text,
+    Last_Name Text,
+    Project references 0..many Projects unique
+)
+</pre>
+
+# an Employee can be related to zero or N Projects
+# an Employee can only be related to the same project once
+
+In terms of SQL statements, these will be fulfilled by adding a unique constraint on both foreign keys.
+
+<pre>
+SQL:
+
+create table Employees_Projects (
+   FQL_ID serial primary key,
+   Fk_Employees int,
+   foreign key (Employees) references Employees(FQL_ID),
+   Fk_Projects int,
+   foreign key (Projects) references Projects(FQL_ID)
+)
+
+alter table Employees_Projects add unique key Fk_Employees_Project (Fk_Employees, Fk_Projects);
 </pre>
 
 Note: for the sake of simplicity, other control columns like FQL_VERSION where left out the examples.
