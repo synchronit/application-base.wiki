@@ -18,6 +18,15 @@
 #** with data (number, text, boolean, date, time, null)
 #** with single references
 
+# Get
+#* with data (number, text, boolean, date, time)
+#* with single references
+#* multi-level references
+
+# RunSql
+#* queries
+#* ddl and dml
+
 # Show Forms
 
 # Help (?)
