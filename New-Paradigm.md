@@ -36,15 +36,15 @@ Even though the roots of this approach are coming from a different source, they 
 
 According to this short tale of IT history, there was a first paradigm related to programming that we can call a "black box" approach. The idea is that a program can be defined by its input/output and how the result is achieved should be just implementation details. 
 
-[[img src="400px-Black_box.jpg" alt="Black Box"]]
+![Black Box Programming Model](http://applicationbase.org/img/black_box.jpg)
 
 Later, when data was encapsulated into databases a new layer was introduced. The output of a request is the corresponding response and at DB layer it can also produce modifications in the data being stored. **From this point of view, the "core" of a system resides in its data**. A database model was for many years, the centric representation based on which people communicate and programs were built.
 
-[[img src="500px-Db_paradigm.jpg" alt="Db Paradigm"]]
+![DB Programming Model](http://applicationbase.org/img/db_paradigm.jpg)
 
 Then, due to maintainability problems remaining in the system box, a new approach proposed to proceed further with the partition and encapsulation of the problem domain until each single object containing data and behavior is strongly cohesive and loosly coupled with the rest, facilitating its maintenance and reuse. 
 
-[[img src="500px-Oo.jpg" alt="Object Oriented Paradigm"]]
+![OO Programming Model](http://applicationbase.org/img/oo.jpg)
 
 Further refinements of this approach proposed different classifications of the myriad of resulting objects, so that those responsible for data access, business logic or user interface can be grouped and the work better organized.
 
