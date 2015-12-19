@@ -1,7 +1,7 @@
 <h2>FQL Commands</h2>
 
 # Create Form
-#* with data (number, text, boolean, date, time)
+#* with data (valid types: number, text, boolean, date, time, <s>file, image</s>)
 #* with single references
 #* with multiple references (no reference attributes)
 #* complete references (with star)
