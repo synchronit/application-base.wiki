@@ -5,23 +5,34 @@
 #* with single references
 #* with multiple references (no reference attributes)
 #* complete references (with star)
-#* multi-level references
+#* multi-level references (on single references only)
 #* with constraints unique (single data), nullable
 
 # Create New
 #* with key values
-#** with data (number, text, boolean, date, time, null)
+#** with data (number, text, boolean, date, time, null. empty only for single refs)
 #** with single references
-#** with single references multi-level ('''in progress''')
+#** with single references multi-level
+#** with multiple references (single level)
 
 #* with values
-#** with data (number, text, boolean, date, time, null)
+#** with data (number, text, boolean, date, time, null, empty only for single refs)
 #** with single references
+#** with single references multi-level
+#** with multiple references (single level)
 
 # Get
 #* with data (number, text, boolean, date, time)
-#* with single references
-#* multi-level references
+#* with single references (single and multi-level)
+#* with <s>multiple references</s>
+
+# Delete forms
+#* all forms
+#* given forms
+#* dependencies resolved
+
+# Modify Case
+#* modify simple data (e.g. <code>modify case SimpleDataTypesForm (MyText = 'any text 1') with MyNumber = 10</code>)
 
 # RunSql
 #* queries
@@ -30,6 +41,17 @@
 # Show Forms
 #* all forms
 #* given forms
+#* with flag <code>-f</code> the output is formatted (fql code)
+
+# Define Rule
+#* logical conditions
+#** nested parenthesis
+#** math expressions with operators plus, minus (unary and binary), times, div
+#** logical operators and, or, not
+#** single data
+#** <s>single references</s> (in progress)
+#* invalid / valid actions
+#* <s>set-data-like rules</s>
 
 # Help (?)
 
