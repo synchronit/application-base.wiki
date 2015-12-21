@@ -31,6 +31,9 @@
 #* given forms
 #* dependencies resolved
 
+# Modify Form
+#* single data deletion (e.g. <code>modify form SimpleDataTypesForm drop MyDataToDelete</code>)
+
 # Modify Case
 #* modify simple data (e.g. <code>modify case SimpleDataTypesForm (MyText = 'any text 1') with MyNumber = 10</code>)
 
