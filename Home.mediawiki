@@ -2,7 +2,7 @@
 
 Here you can see:
 
-[[Introduction | An introduction to what an Application Base is]]
+[http://fitnesse.applicationbase.org/Introduction An introduction to what an Application Base is]
 
 [[New Paradigm | A New Software Development Paradigm]]
 
